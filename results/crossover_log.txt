@@ -1,0 +1,202 @@
+Raw output of the crossover benchmark, December 22, 2026.
+MATLAB R2026a Update 4 (PCWIN64), 12 computational threads, 64 GB RAM.
+
+Columns: total / setup / solve are median times in ms over the trials,
+it = median LSQR iterations, maxrelres = max ||Ax-b||/||b||,
+maxrelerr = max ||x-xTrue||/||xTrue||, ok = trials with relres <= tol.
+g = gamma, the number of sampled rows divided by n.
+
+Blocks 1-3 were produced with earlier revisions of lsqr_crossover.m. The solver
+code for the methods they share with the committed file is the same. The
+Backslash rows (x = A\b) come from those revisions; the committed file no
+longer has that method.
+
+==========================================================================
+Block 1. Dense A = G*diag(sigma)*V', kappa = 1e3, tol = 1e-8, 3 trials
+==========================================================================
+m=8192 n=128 m/n=64 cond(A)=989.7 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=     10.2 setup=    10.0 solve=      0.2 it=  NaN maxrelres=1.5e-15 maxrelerr=3.0e-14 ok=3/3
+  QlessQR   g=NaN total=      3.0 setup=     0.0 solve=      3.0 it=  NaN maxrelres=9.1e-16 maxrelerr=8.8e-15 ok=3/3
+  Backslash g=NaN total=      4.0 setup=     0.0 solve=      4.0 it=  NaN maxrelres=1.9e-15 maxrelerr=1.2e-14 ok=3/3
+  Uniform   g=2   total=      9.9 setup=     0.8 solve=      9.3 it=   40 maxrelres=8.9e-09 maxrelerr=5.5e-07 ok=3/3
+  Uniform   g=4   total=      7.7 setup=     1.3 solve=      6.4 it=   24 maxrelres=9.8e-09 maxrelerr=6.7e-07 ok=3/3
+  Uniform   g=8   total=      5.9 setup=     1.9 solve=      4.0 it=   18 maxrelres=9.6e-09 maxrelerr=5.7e-07 ok=3/3
+  RowNorm2  g=4   total=      8.9 setup=     2.2 solve=      6.7 it=   26 maxrelres=8.6e-09 maxrelerr=6.3e-07 ok=3/3
+m=16384 n=64 m/n=256 cond(A)=1002 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=      5.9 setup=     5.8 solve=      0.1 it=  NaN maxrelres=1.8e-15 maxrelerr=1.1e-14 ok=3/3
+  QlessQR   g=NaN total=      2.6 setup=     0.0 solve=      2.6 it=  NaN maxrelres=7.5e-16 maxrelerr=4.4e-15 ok=3/3
+  Backslash g=NaN total=      2.7 setup=     0.0 solve=      2.7 it=  NaN maxrelres=1.9e-15 maxrelerr=1.4e-14 ok=3/3
+  Uniform   g=2   total=      7.8 setup=     0.3 solve=      7.5 it=   36 maxrelres=8.8e-09 maxrelerr=3.7e-07 ok=3/3
+  Uniform   g=4   total=      5.7 setup=     0.4 solve=      5.2 it=   24 maxrelres=5.8e-09 maxrelerr=3.4e-07 ok=3/3
+  Uniform   g=8   total=      4.4 setup=     0.6 solve=      3.8 it=   17 maxrelres=4.1e-09 maxrelerr=1.9e-07 ok=3/3
+  RowNorm2  g=4   total=      7.3 setup=     1.5 solve=      5.9 it=   24 maxrelres=9.6e-09 maxrelerr=4.8e-07 ok=3/3
+m=16384 n=128 m/n=128 cond(A)=991.4 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=     12.5 setup=    12.3 solve=      0.3 it=  NaN maxrelres=2.1e-15 maxrelerr=2.3e-14 ok=3/3
+  QlessQR   g=NaN total=      5.7 setup=     0.0 solve=      5.7 it=  NaN maxrelres=1.2e-15 maxrelerr=6.6e-15 ok=3/3
+  Backslash g=NaN total=      7.3 setup=     0.0 solve=      7.3 it=  NaN maxrelres=2.0e-15 maxrelerr=1.1e-14 ok=3/3
+  Uniform   g=2   total=     19.0 setup=     0.9 solve=     18.1 it=   42 maxrelres=9.7e-09 maxrelerr=7.2e-07 ok=3/3
+  Uniform   g=4   total=     12.8 setup=     1.3 solve=     11.4 it=   25 maxrelres=7.0e-09 maxrelerr=4.6e-07 ok=3/3
+  Uniform   g=8   total=      9.8 setup=     1.9 solve=      8.2 it=   18 maxrelres=9.6e-09 maxrelerr=7.8e-07 ok=3/3
+  RowNorm2  g=4   total=     14.5 setup=     3.1 solve=     11.0 it=   25 maxrelres=9.7e-09 maxrelerr=6.2e-07 ok=3/3
+m=16384 n=256 m/n=64 cond(A)=1014 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=     30.4 setup=    29.6 solve=      0.8 it=  NaN maxrelres=2.0e-15 maxrelerr=4.1e-14 ok=3/3
+  QlessQR   g=NaN total=     16.0 setup=     0.0 solve=     16.0 it=  NaN maxrelres=1.3e-15 maxrelerr=1.1e-14 ok=3/3
+  Backslash g=NaN total=     19.6 setup=     0.0 solve=     19.6 it=  NaN maxrelres=2.3e-15 maxrelerr=1.8e-14 ok=3/3
+  Uniform   g=2   total=     59.4 setup=     2.6 solve=     56.7 it=   46 maxrelres=1.0e-08 maxrelerr=7.5e-07 ok=3/3
+  Uniform   g=4   total=     37.6 setup=     4.6 solve=     32.9 it=   26 maxrelres=8.1e-09 maxrelerr=7.1e-07 ok=3/3
+  Uniform   g=8   total=     33.9 setup=     8.3 solve=     25.5 it=   18 maxrelres=6.5e-09 maxrelerr=5.3e-07 ok=3/3
+  RowNorm2  g=4   total=     44.4 setup=     8.5 solve=     35.6 it=   26 maxrelres=9.4e-09 maxrelerr=8.5e-07 ok=3/3
+m=16384 n=512 m/n=32 cond(A)=1033 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=    113.3 setup=   111.3 solve=      2.0 it=  NaN maxrelres=2.0e-15 maxrelerr=7.2e-14 ok=3/3
+  QlessQR   g=NaN total=     41.9 setup=     0.0 solve=     41.9 it=  NaN maxrelres=1.4e-15 maxrelerr=2.0e-14 ok=3/3
+  Backslash g=NaN total=     59.4 setup=     0.0 solve=     59.4 it=  NaN maxrelres=2.5e-15 maxrelerr=3.5e-14 ok=3/3
+  Uniform   g=2   total=    166.6 setup=    11.8 solve=    154.2 it=   49 maxrelres=9.6e-09 maxrelerr=8.5e-07 ok=3/3
+  Uniform   g=4   total=    112.7 setup=    20.3 solve=     92.3 it=   27 maxrelres=9.7e-09 maxrelerr=1.0e-06 ok=3/3
+  Uniform   g=8   total=    101.7 setup=    43.2 solve=     58.1 it=   18 maxrelres=8.5e-09 maxrelerr=9.3e-07 ok=3/3
+  RowNorm2  g=4   total=    111.8 setup=    27.6 solve=     84.2 it=   27 maxrelres=9.8e-09 maxrelerr=1.0e-06 ok=3/3
+m=16384 n=1024 m/n=16 cond(A)=1053 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=    398.6 setup=   394.6 solve=      4.0 it=  NaN maxrelres=3.3e-15 maxrelerr=1.1e-13 ok=3/3
+  QlessQR   g=NaN total=    255.3 setup=     0.0 solve=    255.3 it=  NaN maxrelres=2.6e-15 maxrelerr=4.6e-14 ok=3/3
+  Backslash g=NaN total=    314.4 setup=     0.0 solve=    314.4 it=  NaN maxrelres=3.8e-15 maxrelerr=5.6e-14 ok=3/3
+  Uniform   g=2   total=    443.1 setup=    53.0 solve=    388.9 it=   55 maxrelres=8.5e-09 maxrelerr=7.3e-07 ok=3/3
+  Uniform   g=4   total=    307.0 setup=   110.3 solve=    197.2 it=   28 maxrelres=7.7e-09 maxrelerr=6.4e-07 ok=3/3
+  Uniform   g=8   total=    369.9 setup=   229.2 solve=    140.9 it=   19 maxrelres=8.0e-09 maxrelerr=7.3e-07 ok=3/3
+  RowNorm2  g=4   total=    320.4 setup=   124.7 solve=    195.7 it=   28 maxrelres=8.4e-09 maxrelerr=7.4e-07 ok=3/3
+m=65536 n=64 m/n=1024 cond(A)=1004 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=     27.5 setup=    26.8 solve=      0.7 it=  NaN maxrelres=2.5e-15 maxrelerr=3.1e-14 ok=3/3
+  QlessQR   g=NaN total=      9.4 setup=     0.0 solve=      9.4 it=  NaN maxrelres=1.3e-15 maxrelerr=5.9e-15 ok=3/3
+  Backslash g=NaN total=     11.0 setup=     0.0 solve=     11.0 it=  NaN maxrelres=4.0e-15 maxrelerr=1.7e-14 ok=3/3
+  Uniform   g=2   total=     48.0 setup=     0.6 solve=     47.3 it=   35 maxrelres=8.7e-09 maxrelerr=5.2e-07 ok=3/3
+  Uniform   g=4   total=     33.1 setup=     0.7 solve=     32.4 it=   23 maxrelres=8.6e-09 maxrelerr=9.0e-07 ok=3/3
+  Uniform   g=8   total=     25.6 setup=     1.2 solve=     24.7 it=   17 maxrelres=5.2e-09 maxrelerr=4.3e-07 ok=3/3
+  RowNorm2  g=4   total=     39.8 setup=     4.1 solve=     35.5 it=   24 maxrelres=7.2e-09 maxrelerr=7.6e-07 ok=3/3
+m=65536 n=128 m/n=512 cond(A)=997.6 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=     79.4 setup=    77.6 solve=      1.8 it=  NaN maxrelres=2.8e-15 maxrelerr=2.6e-14 ok=3/3
+  QlessQR   g=NaN total=     29.3 setup=     0.0 solve=     29.3 it=  NaN maxrelres=1.1e-15 maxrelerr=5.3e-15 ok=3/3
+  Backslash g=NaN total=     33.8 setup=     0.0 solve=     33.8 it=  NaN maxrelres=2.9e-15 maxrelerr=2.1e-14 ok=3/3
+  Uniform   g=2   total=    116.6 setup=     1.1 solve=    115.6 it=   41 maxrelres=9.5e-09 maxrelerr=6.9e-07 ok=3/3
+  Uniform   g=4   total=     75.1 setup=     1.6 solve=     73.0 it=   25 maxrelres=7.6e-09 maxrelerr=5.0e-07 ok=3/3
+  Uniform   g=8   total=     52.9 setup=     2.6 solve=     50.6 it=   17 maxrelres=8.3e-09 maxrelerr=5.5e-07 ok=3/3
+  RowNorm2  g=4   total=     81.5 setup=     8.2 solve=     73.3 it=   26 maxrelres=6.8e-09 maxrelerr=4.6e-07 ok=3/3
+m=65536 n=256 m/n=256 cond(A)=1006 tol=1e-08 repeats=3
+  DirectQR  g=NaN total=    161.8 setup=   158.2 solve=      3.1 it=  NaN maxrelres=4.5e-15 maxrelerr=4.7e-14 ok=3/3
+  QlessQR   g=NaN total=     78.8 setup=     0.0 solve=     78.8 it=  NaN maxrelres=1.8e-15 maxrelerr=1.1e-14 ok=3/3
+  Backslash g=NaN total=     87.8 setup=     0.0 solve=     87.8 it=  NaN maxrelres=4.0e-15 maxrelerr=2.7e-14 ok=3/3
+  Uniform   g=2   total=    279.8 setup=     2.9 solve=    277.1 it=   46 maxrelres=9.1e-09 maxrelerr=7.5e-07 ok=3/3
+  Uniform   g=4   total=    171.8 setup=     5.5 solve=    166.2 it=   26 maxrelres=5.3e-09 maxrelerr=3.7e-07 ok=3/3
+  Uniform   g=8   total=    122.3 setup=     9.6 solve=    112.9 it=   18 maxrelres=6.4e-09 maxrelerr=4.3e-07 ok=3/3
+  RowNorm2  g=4   total=    188.9 setup=    18.7 solve=    164.8 it=   26 maxrelres=8.5e-09 maxrelerr=6.9e-07 ok=3/3
+
+==========================================================================
+Block 2. Sparse A = S*diag(sigma), 8 nonzeros per row (column scaling only)
+==========================================================================
+m=65536 n=1024 m/n=64 nnz/row=7.97308 cond(A)=1081 tol=1e-08 repeats=3
+  QlessQR    g=NaN total=    947.2 setup=     0.0 solve=    947.2 it=  NaN maxrelres=6.5e-15 maxrelerr=8.2e-14 ok=3/3
+  Backslash  g=NaN total=    935.1 setup=     0.0 solve=    935.1 it=  NaN maxrelres=6.5e-15 maxrelerr=8.2e-14 ok=3/3
+  NormalChol g=NaN total=     17.1 setup=     0.0 solve=     17.1 it=  NaN maxrelres=1.1e-15 maxrelerr=1.4e-14 ok=3/3
+  Uniform    g=2   total=    118.6 setup=    46.6 solve=     69.9 it=   71 maxrelres=8.3e-09 maxrelerr=6.6e-07 ok=3/3
+  Uniform    g=4   total=    134.1 setup=   100.5 solve=     33.9 it=   34 maxrelres=7.6e-09 maxrelerr=5.6e-07 ok=3/3
+  Uniform    g=8   total=    240.4 setup=   217.2 solve=     23.3 it=   22 maxrelres=7.1e-09 maxrelerr=5.5e-07 ok=3/3
+  RowNorm2   g=4   total=    207.0 setup=    99.5 solve=    107.6 it=  110 maxrelres=9.8e-09 maxrelerr=1.2e-06 ok=3/3
+m=65536 n=1024 m/n=64 nnz/row=7.97308 cond(A)=1.035e+07 tol=1e-08 repeats=3
+  QlessQR    g=NaN total=    940.2 setup=     0.0 solve=    940.2 it=  NaN maxrelres=5.5e-15 maxrelerr=2.9e-10 ok=3/3
+  Backslash  g=NaN total=    937.0 setup=     0.0 solve=    937.0 it=  NaN maxrelres=5.5e-15 maxrelerr=2.9e-10 ok=3/3
+  NormalChol g=NaN total=     15.8 setup=     0.0 solve=     15.8 it=  NaN maxrelres=9.1e-16 maxrelerr=4.7e-11 ok=3/3
+  Uniform    g=2   total=    116.3 setup=    46.0 solve=     70.8 it=   72 maxrelres=8.7e-09 maxrelerr=3.4e-03 ok=3/3
+  Uniform    g=4   total=    132.0 setup=    96.8 solve=     35.2 it=   34 maxrelres=7.3e-09 maxrelerr=2.6e-03 ok=3/3
+  Uniform    g=8   total=    239.0 setup=   216.3 solve=     22.8 it=   22 maxrelres=5.5e-09 maxrelerr=2.1e-03 ok=3/3
+  RowNorm2   g=4   total=    321.7 setup=   102.5 solve=    219.2 it=  233 maxrelres=9.6e-09 maxrelerr=3.7e-03 ok=3/3
+m=262144 n=2048 m/n=128 nnz/row=7.98614 cond(A)=1059 tol=1e-08 repeats=3
+  QlessQR    g=NaN total=  11967.2 setup=     0.0 solve=  11967.2 it=  NaN maxrelres=1.4e-14 maxrelerr=1.2e-13 ok=3/3
+  Backslash  g=NaN total=  11917.8 setup=     0.0 solve=  11917.8 it=  NaN maxrelres=1.4e-14 maxrelerr=1.2e-13 ok=3/3
+  NormalChol g=NaN total=     62.5 setup=     0.0 solve=     62.5 it=  NaN maxrelres=1.3e-15 maxrelerr=1.1e-14 ok=3/3
+  Uniform    g=2   total=    773.4 setup=   302.3 solve=    471.1 it=   80 maxrelres=9.3e-09 maxrelerr=6.5e-07 ok=3/3
+  Uniform    g=4   total=    820.7 setup=   621.3 solve=    215.3 it=   35 maxrelres=8.1e-09 maxrelerr=7.3e-07 ok=3/3
+  RowNorm2   g=4   total=   1393.8 setup=   619.4 solve=    777.5 it=  137 maxrelres=9.8e-09 maxrelerr=1.0e-06 ok=3/3
+
+==========================================================================
+Block 3. Sparse mixed A = S*diag(sigma(perm))*V' (4-by-4 orthogonal blocks),
+         and dense with larger n
+==========================================================================
+m=65536 n=1024 m/n=64 nnz/row=31.5707 cond(A)=1118 tol=1e-08 repeats=3
+  QlessQR    g=NaN total=   1097.2 setup=     0.0 solve=   1097.2 it=  NaN maxrelres=5.2e-15 maxrelerr=9.4e-14 ok=3/3
+  Backslash  g=NaN total=   1092.8 setup=     0.0 solve=   1092.8 it=  NaN maxrelres=5.2e-15 maxrelerr=9.4e-14 ok=3/3
+  NormalChol g=NaN total=     30.7 setup=     0.0 solve=     30.7 it=  NaN maxrelres=1.9e-13 maxrelerr=4.0e-11 ok=3/3
+  Uniform    g=2   total=    240.1 setup=    50.3 solve=    188.7 it=   72 maxrelres=9.8e-09 maxrelerr=6.6e-07 ok=3/3
+  Uniform    g=4   total=    190.3 setup=   100.3 solve=     89.9 it=   34 maxrelres=8.3e-09 maxrelerr=8.7e-07 ok=3/3
+  RowNorm2   g=4   total=    430.4 setup=   110.1 solve=    315.2 it=  128 maxrelres=9.9e-09 maxrelerr=8.1e-07 ok=3/3
+m=65536 n=1024 m/n=64 nnz/row=31.5707 cond(A)=1.106e+07 tol=1e-12 repeats=3
+  QlessQR    g=NaN total=   1104.0 setup=     0.0 solve=   1104.0 it=  NaN maxrelres=6.0e-15 maxrelerr=4.2e-10 ok=3/3
+  Backslash  g=NaN total=   1107.1 setup=     0.0 solve=   1107.1 it=  NaN maxrelres=6.0e-15 maxrelerr=4.2e-10 ok=3/3
+  NormalChol g=NaN total=     29.7 setup=     0.0 solve=     29.7 it=  NaN maxrelres=4.4e-09 maxrelerr=5.3e-03 ok=0/3
+  Uniform    g=2   total=    527.3 setup=    49.5 solve=    473.3 it=  187 maxrelres=4.6e-11 maxrelerr=3.8e-06 ok=0/3
+  Uniform    g=4   total=    336.4 setup=   104.5 solve=    230.0 it=   89 maxrelres=1.7e-11 maxrelerr=5.3e-07 ok=0/3
+  RowNorm2   g=4   total=   1395.3 setup=   108.0 solve=   1287.3 it=  517 maxrelres=3.3e-11 maxrelerr=1.6e-06 ok=0/3
+m=65536 n=2048 m/n=32 nnz/row=2048 cond(A)=1030 tol=1e-08 repeats=3
+  DirectQR   g=NaN total=   4192.7 setup=  4167.6 solve=     25.0 it=  NaN maxrelres=7.5e-15 maxrelerr=1.6e-13 ok=3/3
+  QlessQR    g=NaN total=   2380.7 setup=     0.0 solve=   2380.7 it=  NaN maxrelres=7.1e-15 maxrelerr=9.6e-14 ok=3/3
+  Backslash  g=NaN total=   2926.9 setup=     0.0 solve=   2926.9 it=  NaN maxrelres=8.0e-15 maxrelerr=9.4e-14 ok=3/3
+  NormalChol g=NaN total=    862.2 setup=     0.0 solve=    862.2 it=  NaN maxrelres=1.5e-12 maxrelerr=2.9e-10 ok=3/3
+  Uniform    g=2   total=   3116.0 setup=   285.1 solve=   2826.2 it=   54 maxrelres=9.5e-09 maxrelerr=6.9e-07 ok=3/3
+  Uniform    g=4   total=   2106.6 setup=   601.7 solve=   1502.5 it=   28 maxrelres=9.4e-09 maxrelerr=6.7e-07 ok=3/3
+  RowNorm2   g=4   total=   2213.7 setup=   731.0 solve=   1466.6 it=   27 maxrelres=1.0e-08 maxrelerr=8.0e-07 ok=3/3
+m=131072 n=4096 m/n=32 nnz/row=4096 cond(A)=1032 tol=1e-08 repeats=1
+  DirectQR   g=NaN total=  24031.3 setup= 23931.4 solve=     99.9 it=  NaN maxrelres=8.0e-15 maxrelerr=2.0e-13 ok=1/1
+  QlessQR    g=NaN total=  12719.4 setup=     0.0 solve=  12719.4 it=  NaN maxrelres=6.4e-15 maxrelerr=7.8e-14 ok=1/1
+  Backslash  g=NaN total=  17829.8 setup=     0.0 solve=  17829.8 it=  NaN maxrelres=8.9e-15 maxrelerr=1.0e-13 ok=1/1
+  NormalChol g=NaN total=   5291.4 setup=     0.0 solve=   5291.4 it=  NaN maxrelres=2.1e-12 maxrelerr=3.9e-10 ok=1/1
+  Uniform    g=4   total=   9098.1 setup=  3187.0 solve=   5911.1 it=   28 maxrelres=5.9e-09 maxrelerr=4.4e-07 ok=1/1
+  RowNorm2   g=4   total=   9578.2 setup=  3631.9 solve=   5946.3 it=   28 maxrelres=5.9e-09 maxrelerr=4.4e-07 ok=1/1
+
+==========================================================================
+Block 4. All methods (committed lsqr_crossover.m; calls listed in its header)
+==========================================================================
+m=8192 n=128 m/n=64 nnz/row=128 mixb=0 cond(A)=989.7 tol=1e-08 repeats=3 maxit=1536 maxitRaw=1536
+  DirectQR   g=NaN total=     10.5 setup=    10.2 solve=      0.2 it=  NaN maxrelres=1.5e-15 maxrelerr=3.0e-14 ok=3/3
+  QlessQR    g=NaN total=      3.1 setup=     0.0 solve=      3.1 it=  NaN maxrelres=9.1e-16 maxrelerr=8.8e-15 ok=3/3
+  NormalChol g=NaN total=      1.2 setup=     0.0 solve=      1.2 it=  NaN maxrelres=5.2e-13 maxrelerr=8.6e-11 ok=3/3
+  Raw        g=NaN total=    290.2 setup=     0.0 solve=    290.2 it= 1393 maxrelres=1.0e-08 maxrelerr=1.7e-06 ok=3/3
+  Jacobi     g=NaN total=    292.0 setup=     1.3 solve=    290.8 it= 1364 maxrelres=9.7e-09 maxrelerr=1.7e-06 ok=3/3
+  Uniform    g=4   total=      7.8 setup=     1.4 solve=      6.4 it=   24 maxrelres=9.8e-09 maxrelerr=6.7e-07 ok=3/3
+  RowNorm2   g=4   total=      9.0 setup=     2.3 solve=      6.7 it=   26 maxrelres=8.6e-09 maxrelerr=6.3e-07 ok=3/3
+  JacobiRows g=4   total=     10.7 setup=     4.7 solve=      5.9 it=   26 maxrelres=7.6e-09 maxrelerr=6.0e-07 ok=3/3
+  Mix        g=4   total=      9.5 setup=     4.3 solve=      5.3 it=   25 maxrelres=8.0e-09 maxrelerr=7.7e-07 ok=3/3
+  Leverage   g=4   total=     19.3 setup=    12.8 solve=      6.2 it=   25 maxrelres=7.0e-09 maxrelerr=4.9e-07 ok=3/3
+m=65536 n=1024 m/n=64 nnz/row=7.97308 mixb=0 cond(A)=1081 tol=1e-08 repeats=3 maxit=12288 maxitRaw=12288
+  QlessQR    g=NaN total=    921.5 setup=     0.0 solve=    921.5 it=  NaN maxrelres=6.5e-15 maxrelerr=8.2e-14 ok=3/3
+  NormalChol g=NaN total=     16.4 setup=     0.0 solve=     16.4 it=  NaN maxrelres=1.1e-15 maxrelerr=1.4e-14 ok=3/3
+  Raw        g=NaN total=   2058.3 setup=     0.0 solve=   2058.3 it= 5365 maxrelres=1.0e-08 maxrelerr=2.2e-06 ok=3/3
+  Jacobi     g=NaN total=      6.5 setup=     1.5 solve=      4.8 it=    9 maxrelres=3.7e-09 maxrelerr=2.8e-07 ok=3/3
+  Uniform    g=2   total=    117.1 setup=    45.9 solve=     71.4 it=   71 maxrelres=8.3e-09 maxrelerr=6.6e-07 ok=3/3
+  Uniform    g=4   total=    129.3 setup=    95.7 solve=     33.7 it=   34 maxrelres=7.6e-09 maxrelerr=5.6e-07 ok=3/3
+  RowNorm2   g=4   total=    199.8 setup=    97.7 solve=    102.1 it=  110 maxrelres=9.8e-09 maxrelerr=1.2e-06 ok=3/3
+  JacobiRows g=4   total=    131.4 setup=   102.2 solve=     29.3 it=   30 maxrelres=9.3e-09 maxrelerr=7.0e-07 ok=3/3
+  Mix        g=4   total=    135.1 setup=   104.0 solve=     31.1 it=   32 maxrelres=7.3e-09 maxrelerr=6.7e-07 ok=3/3
+  Leverage   g=4   total=   1535.4 setup=  1506.4 solve=     29.0 it=   30 maxrelres=6.7e-09 maxrelerr=4.9e-07 ok=3/3
+m=65536 n=1024 m/n=64 nnz/row=31.5707 mixb=4 cond(A)=1118 tol=1e-08 repeats=3 maxit=12288 maxitRaw=12288
+  QlessQR    g=NaN total=   1083.9 setup=     0.0 solve=   1083.9 it=  NaN maxrelres=5.2e-15 maxrelerr=9.4e-14 ok=3/3
+  NormalChol g=NaN total=     29.3 setup=     0.0 solve=     29.3 it=  NaN maxrelres=1.9e-13 maxrelerr=4.0e-11 ok=3/3
+  Raw        g=NaN total=   8498.2 setup=     0.0 solve=   8498.2 it= 5649 maxrelres=1.0e-08 maxrelerr=2.0e-06 ok=3/3
+  Jacobi     g=NaN total=   7325.0 setup=     5.7 solve=   7319.3 it= 4880 maxrelres=1.0e-08 maxrelerr=1.9e-06 ok=3/3
+  Uniform    g=2   total=    256.8 setup=    47.9 solve=    207.5 it=   72 maxrelres=9.8e-09 maxrelerr=6.6e-07 ok=3/3
+  Uniform    g=4   total=    192.3 setup=   103.7 solve=     89.4 it=   34 maxrelres=8.3e-09 maxrelerr=8.7e-07 ok=3/3
+  RowNorm2   g=4   total=    423.2 setup=   105.8 solve=    312.9 it=  128 maxrelres=9.9e-09 maxrelerr=8.1e-07 ok=3/3
+  JacobiRows g=4   total=    286.2 setup=   126.3 solve=    160.2 it=   63 maxrelres=8.4e-09 maxrelerr=9.2e-07 ok=3/3
+  Mix        g=4   total=    212.3 setup=   123.6 solve=     88.8 it=   34 maxrelres=8.4e-09 maxrelerr=7.1e-07 ok=3/3
+  Leverage   g=4   total=   1609.3 setup=  1532.9 solve=     75.1 it=   30 maxrelres=1.0e-08 maxrelerr=7.2e-07 ok=3/3
+m=262144 n=2048 m/n=128 nnz/row=7.98614 mixb=0 cond(A)=1059 tol=1e-08 repeats=3 maxit=24576 maxitRaw=2000
+  QlessQR    g=NaN total=  12104.3 setup=     0.0 solve=  12104.3 it=  NaN maxrelres=1.4e-14 maxrelerr=1.2e-13 ok=3/3
+  NormalChol g=NaN total=     65.1 setup=     0.0 solve=     65.1 it=  NaN maxrelres=1.3e-15 maxrelerr=1.1e-14 ok=3/3
+  Raw        g=NaN total=   4832.3 setup=     0.0 solve=   4832.3 it= 2000 maxrelres=6.6e-05 maxrelerr=1.4e-02 ok=0/3
+  Jacobi     g=NaN total=     29.6 setup=     6.1 solve=     23.7 it=    8 maxrelres=2.3e-09 maxrelerr=1.7e-07 ok=3/3
+  Uniform    g=4   total=    818.1 setup=   609.8 solve=    205.6 it=   35 maxrelres=8.1e-09 maxrelerr=7.3e-07 ok=3/3
+  JacobiRows g=4   total=    823.6 setup=   626.8 solve=    191.2 it=   32 maxrelres=9.6e-09 maxrelerr=6.7e-07 ok=3/3
+  Mix        g=4   total=    832.7 setup=   638.4 solve=    194.1 it=   32 maxrelres=8.6e-09 maxrelerr=8.0e-07 ok=3/3
+m=65536 n=2048 m/n=32 nnz/row=2048 mixb=0 cond(A)=1030 tol=1e-08 repeats=3 maxit=24576 maxitRaw=200
+  QlessQR    g=NaN total=   2363.4 setup=     0.0 solve=   2363.4 it=  NaN maxrelres=7.1e-15 maxrelerr=9.6e-14 ok=3/3
+  Raw        g=NaN total=   9599.4 setup=     0.0 solve=   9599.4 it=  200 maxrelres=4.8e-03 maxrelerr=4.4e-01 ok=0/3
+  Jacobi     g=NaN total=   9701.3 setup=    96.5 solve=   9606.2 it=  200 maxrelres=4.7e-03 maxrelerr=4.4e-01 ok=0/3
+  Uniform    g=4   total=   2053.8 setup=   591.2 solve=   1471.3 it=   28 maxrelres=9.4e-09 maxrelerr=6.7e-07 ok=3/3
+  JacobiRows g=4   total=   2358.5 setup=   886.8 solve=   1457.7 it=   27 maxrelres=9.4e-09 maxrelerr=6.7e-07 ok=3/3
+  Mix        g=4   total=   2332.5 setup=   891.4 solve=   1440.5 it=   27 maxrelres=9.8e-09 maxrelerr=7.2e-07 ok=3/3
+  Leverage   g=4   total=   6335.3 setup=  4877.8 solve=   1469.4 it=   27 maxrelres=9.5e-09 maxrelerr=7.0e-07 ok=3/3

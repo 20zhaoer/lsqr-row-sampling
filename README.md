@@ -12,6 +12,8 @@ The project compares LSQR with row-sampled preconditioners against plain LSQR, J
 | `lsqr_spectrum_demo.m` | Small demonstration that two matrices with the same condition number can need very different numbers of LSQR iterations. |
 | `lsqr_crossover.m` | Benchmark function for one test matrix of a chosen size: dense or sparse, with the same methods as the main experiment plus a Q-less QR and a normal-equations Cholesky solve. Used to find when sampling beats a direct QR. |
 
+Results of the crossover benchmark are in `results/`: `crossover_summary.md` has the tables and `crossover_log.txt` the raw MATLAB output.
+
 ## Methods compared
 
 - `Raw`: LSQR with no preconditioner.
