@@ -1,6 +1,6 @@
 # When does row sampling accelerate LSQR?
 
-Code for the final project of MATH-GA 2043 Scientific Computing (NYU Courant, Fall 2026) by Yongjie (Eric) Zhao.
+Code for the final project of MATH-GA 2043 Scientific Computing (NYU Courant, Fall 2026) by Eric Zhao.
 
 The project compares LSQR with row-sampled preconditioners against plain LSQR, Jacobi scaling and a direct QR solve on least-squares problems that share the same condition number but have different singular value distributions.
 
